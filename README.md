@@ -117,8 +117,10 @@ The harness stays separate on purpose. Two links are possible later:
 
 Related repos:
 
+- [stop-authority](https://github.com/mylessaulibio/stop-authority)
 - [stop-authority-kit](https://github.com/mylessaulibio/stop-authority-kit)
 - [stop-authority-skills](https://github.com/mylessaulibio/stop-authority-skills)
+- [agent-incident-ledger](https://github.com/mylessaulibio/agent-incident-ledger)
 
 ## What this is not
 
