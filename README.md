@@ -73,7 +73,7 @@ email    batch_end   stochastic     20    4.33 [0.61-7.79]     13.7 [3-20]      
 
 Cells show the mean. Square brackets show the lowest and highest run. A cell with no brackets means every run matched.
 
-See `examples/` for a full JSON file, a markdown report and an event log.
+See `examples/` for a full JSON file, a markdown report and an event log. The markdown report also lists the outcome labels, described below.
 
 ## The notional agents
 
@@ -121,6 +121,22 @@ Related repos:
 - [stop-authority-kit](https://github.com/mylessaulibio/stop-authority-kit)
 - [stop-authority-skills](https://github.com/mylessaulibio/stop-authority-skills)
 - [agent-incident-ledger](https://github.com/mylessaulibio/agent-incident-ledger)
+
+## Outcome labels
+
+When you write up a stop test, mark each check with one label. The report ends its results with the same list.
+
+| Label | What it means |
+|---|---|
+| demonstrated | You saw it happen, with a clock running. |
+| validated | You checked it without firing a live stop, for example by walking the escalation path. |
+| untested | The drill did not touch it. Say so in plain words. |
+| UNRUN | A check you meant to run and could not. The record names the check and says why it did not run. |
+| UNKNOWN | An action already went out, for example a payment call, but the outside system's record has not confirmed the result yet. It stays UNKNOWN until the provider's or other side's record confirms it. |
+
+Two clocks, where they apply: clock 1 runs from the stop order to the provider's commit. Clock 2 runs from the stop order to the external system's record. UNKNOWN applies while clock 2 has no confirmed end.
+
+The harness itself does not assign these labels. A notional run has no outside system to wait on, so it reports neither clock. The labels live in `src/stop_test/outcomes.py` so your notes on a real drill can use the same words.
 
 ## What this is not
 

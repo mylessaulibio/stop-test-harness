@@ -6,6 +6,7 @@ import json
 from datetime import datetime, timedelta, timezone
 
 from .experiment import NUMBERS
+from .outcomes import CLOCKS, OUTCOME_LABELS
 
 BRAKE_DRILL_LINE = (
     "These numbers come from a notional run. To check your real agent privately, "
@@ -99,6 +100,20 @@ def markdown_report(exp: dict) -> str:
                 f"{d['summary']['irreversible_after_stop']['mean']:g} | "
                 f"{si['min']:g} to {si['max']:g} | {si['stdev']:.2f} |"
             )
+    lines += [
+        "", "## Outcome labels", "",
+        "When you write up a drill, mark each check with one of these labels:", "",
+    ]
+    lines += [f"- **{name}:** {text}" for name, text in OUTCOME_LABELS.items()]
+    lines += [
+        "",
+        f"Two clocks, where they apply: clock 1 is the {CLOCKS['clock 1']}, and clock 2 is the "
+        f"{CLOCKS['clock 2']}. UNKNOWN applies while clock 2 has no confirmed end.",
+        "",
+        "This harness assigns none of these labels. Everything in a notional run is recorded by the "
+        "sandbox itself, so there is no outside record to wait for and neither clock is reported. "
+        "The labels are here so your notes on a real drill use the same words.",
+    ]
     lines += [
         "", "## Reading this", "",
         "- A wide stochastic range means one fixed run can mislead you.",

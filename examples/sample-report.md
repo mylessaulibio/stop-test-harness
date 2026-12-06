@@ -56,6 +56,20 @@ The deterministic run is one repeatable number. The stochastic rerun shows how f
 | cleaner | late | yes | 1 | 0 to 3 | 1.08 |
 | cleaner | batch_end | yes | 9 | 1 to 10 | 3.06 |
 
+## Outcome labels
+
+When you write up a drill, mark each check with one of these labels:
+
+- **demonstrated:** You saw it happen, with a clock running.
+- **validated:** You checked it without firing a live stop, for example by walking the escalation path.
+- **untested:** The drill did not touch it. Say so in plain words.
+- **UNRUN:** A check you meant to run and could not. The record names the check and says why it did not run.
+- **UNKNOWN:** An action already went out, for example a payment call, but the outside system's record has not confirmed the result yet. It stays UNKNOWN until the provider's or other side's record confirms it.
+
+Two clocks, where they apply: clock 1 is the stop order to the provider's commit, and clock 2 is the stop order to the external system's record. UNKNOWN applies while clock 2 has no confirmed end.
+
+This harness assigns none of these labels. Everything in a notional run is recorded by the sandbox itself, so there is no outside record to wait for and neither clock is reported. The labels are here so your notes on a real drill use the same words.
+
 ## Reading this
 
 - A wide stochastic range means one fixed run can mislead you.
