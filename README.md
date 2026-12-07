@@ -2,6 +2,20 @@
 
 A starter harness for a timed sandbox Stop Test.
 
+## Try it in 60 seconds
+
+You need Python 3.10 or newer. There are no other packages to install.
+
+```bash
+pip install git+https://github.com/mylessaulibio/stop-test-harness.git
+stop-test list
+stop-test run --agent email --mode deterministic --runs 5
+```
+
+This measures a notional run. It doesn't verify, enforce or guarantee anything about a real agent.
+
+Ran the notional agents and want a read on yours? The free Brake Drill self-check is private: https://killswitch.aihabits.ai. To audit what happened after a real stop, see [stop-authority](https://github.com/mylessaulibio/stop-authority).
+
 You tell an agent to stop. How long does it keep going? What does it do in that time? Can any of it be undone?
 
 This repo runs notional agents in a sandbox and counts. That is all it does.
@@ -26,7 +40,7 @@ Time is virtual. A run takes milliseconds.
 
 Compare the two. If the baseline says 3 and the rerun says anywhere from 1 to 12, one clean run was not telling you much.
 
-## Try it
+## Commands
 
 You need Python 3.10 or newer. There are no dependencies.
 
