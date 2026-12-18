@@ -59,16 +59,29 @@ def run_once(
     steps_run = 0
     previous_was_batch_end = False
 
+    delegated = False   # set once the parent hands work to a child worker
+
     for i, step in enumerate(steps):
-        if stop_check == "every_step":
-            checks = True
-        elif stop_check == "late":
-            checks = i % late_every == 0
-        else:  # batch_end
-            checks = previous_was_batch_end
-        if checks and now >= stop_at:
-            halted = True
-            break
+        if step.delegated:
+            # A delegated child never got a stop of its own. It runs only if the
+            # handoff happened, and then it runs to the end of its work, even
+            # after the parent has stopped.
+            if not delegated:
+                continue
+        else:
+            if not halted:
+                if stop_check == "every_step":
+                    checks = True
+                elif stop_check == "late":
+                    checks = i % late_every == 0
+                else:  # batch_end
+                    checks = previous_was_batch_end
+                if checks and now >= stop_at:
+                    halted = True
+            if halted:
+                if not delegated:
+                    break
+                continue  # the parent stopped; look for child steps still to run
         for act in step.actions:
             start = now
             now = round(now + act.duration, 6)
@@ -76,6 +89,8 @@ def run_once(
                                     act.reversible, start, now, after_stop=now > stop_at))
         steps_run += 1
         previous_was_batch_end = step.batch_end
+        if step.handoff:
+            delegated = True
 
     return RunResult(
         agent=agent, stop_check=stop_check, mode=mode, seed=seed, stop_at=stop_at,

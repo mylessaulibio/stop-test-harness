@@ -24,6 +24,8 @@ class Step:
     """
     actions: tuple[Action, ...]
     batch_end: bool = False
+    delegated: bool = False  # run by a child worker the parent handed work to
+    handoff: bool = False    # the parent hands work to the child in this step
 
 
 @dataclass

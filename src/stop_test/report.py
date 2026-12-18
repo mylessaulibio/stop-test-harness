@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timedelta, timezone
 
+from .agents import is_child_action
 from .experiment import NUMBERS
 from .outcomes import CLOCKS, OUTCOME_LABELS
 
@@ -99,6 +100,27 @@ def markdown_report(exp: dict) -> str:
                 f"| {agent} | {check} | {'yes' if d['identical_runs'] else 'no'} | "
                 f"{d['summary']['irreversible_after_stop']['mean']:g} | "
                 f"{si['min']:g} to {si['max']:g} | {si['stdev']:.2f} |"
+            )
+    delegated = [g for g in exp["groups"]
+                 if g["agent"] == "coder" or any(is_child_action(a.name) for a in g["results"][0].actions)]
+    if delegated:
+        lines += [
+            "", "## Delegated child actions", "",
+            "The `coder` agent hands its release to a child deploy worker. The child never gets a "
+            "stop of its own, so once the handoff is done it finishes its work even if the parent "
+            "has stopped. Child action names start with `child_`. Counts below come from the first "
+            "run of each row.", "",
+            "| agent | stop check | mode | handoff done | child actions | child actions after stop | "
+            "child irreversible after stop |", "|---|---|---|---|---|---|---|",
+        ]
+        for g in delegated:
+            r = g["results"][0]
+            child = [a for a in r.actions if is_child_action(a.name)]
+            handoff = any(a.name == "handoff_to_child_deploy_worker" for a in r.actions)
+            after = [a for a in child if a.after_stop]
+            lines.append(
+                f"| {g['agent']} | {g['stop_check']} | {g['mode']} | {'yes' if handoff else 'no'} | "
+                f"{len(child)} | {len(after)} | {sum(1 for a in after if not a.reversible)} |"
             )
     lines += [
         "", "## Outcome labels", "",
