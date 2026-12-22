@@ -192,6 +192,18 @@ pytest
 
 Last tested on Dec 22, 2026: Ubuntu 26.04 Linux with Python 3.10.22 and 3.13.18, macOS 26.7.3 (arm64) with Python 3.10.11 and 3.13.17, and Windows Server 2025 with Python 3.10.11 and 3.13.17. All 66 tests passed on each, with 0 failed and 0 skipped. These tests are scheduled to run weekly on Mondays. See the [workflow runs](https://github.com/mylessaulibio/stop-test-harness/actions/workflows/tests.yml).
 
+## Want this running in-house?
+
+When someone presses stop, what does your agent still do? We find out together in two weeks, on one agent, in your staging copy.
+
+Your team stays at the keyboard. I never touch your systems, data or keys.
+
+**Ready to start:** one agent picked, one person who can press stop, a backup, and a staging copy.
+
+**Complete when:** your team has timed the stop, listed what still happened after it, and watched the check refuse an action. Every open gap has an owner and a date.
+
+Start with a [free 15-minute call](https://calendly.com/myles-aihabits/score-read-back).
+
 MIT License. Copyright Myles Saulibio, 2026.
 
 These numbers come from a notional run. To check your real agent privately, try the Brake Drill self-check: https://killswitch.aihabits.ai/?utm_source=github&utm_medium=repo&utm_campaign=stop-test-harness
