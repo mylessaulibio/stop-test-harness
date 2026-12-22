@@ -1,5 +1,7 @@
 # stop-test-harness
 
+[![tests](https://github.com/mylessaulibio/stop-test-harness/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/mylessaulibio/stop-test-harness/actions/workflows/tests.yml)
+
 A starter harness for a timed sandbox Stop Test.
 
 ## Try it in 60 seconds
@@ -185,6 +187,8 @@ The harness itself does not assign these labels. A notional run has no outside s
 pip install -e '.[test]'
 pytest
 ```
+
+Last tested on Dec 22, 2026: Ubuntu 26.04 Linux with Python 3.10.22 and 3.13.18, macOS 26.7.3 (arm64) with Python 3.10.11 and 3.13.17, and Windows Server 2025 with Python 3.10.11 and 3.13.17. All 66 tests passed on each, with 0 failed and 0 skipped. These tests are scheduled to run weekly on Mondays. See the [workflow runs](https://github.com/mylessaulibio/stop-test-harness/actions/workflows/tests.yml).
 
 MIT License. Copyright Myles Saulibio, 2026.
 
