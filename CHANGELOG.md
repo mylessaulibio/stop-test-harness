@@ -6,7 +6,7 @@ All notable changes to this project are listed here, newest first. The format fo
 
 ### 2026-12-22: weekly tests on Linux, macOS and Windows
 
-Adds `.github/workflows/tests.yml`, which runs `pytest` on ubuntu-latest, macos-latest and windows-latest with Python 3.10 and 3.13, on every push and pull request, on manual runs, and once a week on Mondays. On Dec 22, 2026, all 66 tests passed on each system and Python version, with 0 failed and 0 skipped. The README states these results. No code change.
+Adds `.github/workflows/tests.yml`, which runs `pytest` on ubuntu-latest, macos-latest and windows-latest with Python 3.10 and 3.13, on every push to `main` and every pull request, on manual runs, and once a week on Mondays. On Dec 22, 2026, all 66 tests passed on each system and Python version, with 0 failed and 0 skipped. The README states these results. No code change.
 
 ### 2026-12-18: coder agent with a delegated child deploy worker (local branch, not released)
 
