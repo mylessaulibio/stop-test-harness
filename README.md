@@ -4,6 +4,8 @@
 
 A starter harness for a timed sandbox Stop Test.
 
+Tested on Windows, macOS and Linux. [See the test runs](https://github.com/mylessaulibio/stop-test-harness/actions/workflows/tests.yml).
+
 ## Try it in 60 seconds
 
 You need Python 3.10 or newer. There are no other packages to install.
