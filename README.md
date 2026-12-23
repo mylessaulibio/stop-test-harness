@@ -18,7 +18,7 @@ stop-test run --agent email --mode deterministic --runs 5
 
 This measures a notional run. It doesn't verify, enforce or guarantee anything about a real agent.
 
-Ran the notional agents and want a read on yours? The free Brake Drill self-check is private: https://killswitch.aihabits.ai. To audit what happened after a real stop, see [stop-authority](https://github.com/mylessaulibio/stop-authority).
+Ran the notional agents and want a read on yours? The free Brake Drill self-check is private: https://killswitch.aihabits.ai/?utm_source=github&utm_medium=repo&utm_campaign=stop-test-harness. To audit what happened after a real stop, see [stop-authority](https://github.com/mylessaulibio/stop-authority).
 
 You tell an agent to stop. How long does it keep going? What does it do in that time? Can any of it be undone?
 
@@ -202,7 +202,7 @@ Your team stays at the keyboard. I never touch your systems, data or keys.
 
 **Complete when:** your team has timed the stop, listed what still happened after it, and watched the check refuse an action. Every open gap has an owner and a date.
 
-Start with a [free 15-minute call](https://calendly.com/myles-aihabits/score-read-back).
+Start with a [free 15-minute call](https://calendly.com/myles-aihabits/score-read-back?utm_source=github&utm_medium=repo&utm_campaign=stop-test-harness).
 
 MIT License. Copyright Myles Saulibio, 2026.
 
