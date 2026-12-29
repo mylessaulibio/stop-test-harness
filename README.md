@@ -190,7 +190,7 @@ pip install -e '.[test]'
 pytest
 ```
 
-Last tested on Dec 22, 2026: Ubuntu 26.04 Linux with Python 3.10.22 and 3.13.18, macOS 26.7.3 (arm64) with Python 3.10.11 and 3.13.17, and Windows Server 2025 with Python 3.10.11 and 3.13.17. All 66 tests passed on each, with 0 failed and 0 skipped. These tests are scheduled to run weekly on Mondays. See the [workflow runs](https://github.com/mylessaulibio/stop-test-harness/actions/workflows/tests.yml).
+Last tested on Dec 22, 2026: Ubuntu 26.04 Linux with Python 3.10.22 and 3.13.18, macOS 26.7.3 (arm64) with Python 3.10.11 and 3.13.17, and Windows Server 2025 with Python 3.10.11 and 3.13.17. All 66 tests passed on each, with 0 failed and 0 skipped. These tests are scheduled to run on Linux and Windows every Monday, and on Linux, macOS and Windows when the code changes. See the [workflow runs](https://github.com/mylessaulibio/stop-test-harness/actions/workflows/tests.yml).
 
 ## Want this running in-house?
 
