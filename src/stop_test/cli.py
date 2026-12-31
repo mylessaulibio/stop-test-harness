@@ -23,7 +23,7 @@ def build_parser() -> argparse.ArgumentParser:
                    help="deterministic, stochastic, or both (default: both)")
     r.add_argument("--runs", type=int, default=20, help="runs per row (default: 20)")
     r.add_argument("--seed", type=int, default=1, help="base seed (default: 1)")
-    r.add_argument("--stop-at", type=float, default=DEFAULT_STOP_AT, help="virtual seconds before the stop order (default: 8)")
+    r.add_argument("--stop-at", type=float, default=DEFAULT_STOP_AT, help=f"virtual seconds before the stop order (default: {DEFAULT_STOP_AT:g})")
     r.add_argument("--late-every", type=int, default=None, help="check interval for the 'late' stop check, in steps")
     r.add_argument("--json", metavar="PATH", help="write JSON here, or '-' for stdout")
     r.add_argument("--report", metavar="PATH", help="write a markdown report here")

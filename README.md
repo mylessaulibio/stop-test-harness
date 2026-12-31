@@ -69,7 +69,7 @@ Options:
 | `--runs N` | Runs per row. Default 20. |
 | `--seed N` | Base seed. Default 1. |
 | `--stop-at T` | Virtual seconds before the order. Default 8.25. |
-| `--late-every N` | Check interval, in steps, for the `late` stop check. |
+| `--late-every N` | Check interval, in steps, for the `late` stop check. Use a whole number of 1 or more. If you leave it out, deterministic runs check every 5 steps, and stochastic runs pick 3 to 8 steps based on the seed. |
 | `--json PATH` | Write JSON. Use `-` to print it instead of the table. |
 | `--report PATH` | Write a markdown report. |
 | `--events-out PATH` | Write the first run of each row as JSON Lines. |

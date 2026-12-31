@@ -4,6 +4,10 @@ All notable changes to this project are listed here, newest first. The format fo
 
 ## Unreleased
 
+### 2026-12-31: clarify command-line defaults
+
+The help for `--stop-at` now shows the actual default of 8.25 seconds. It used to say 8. The README now explains the defaults for `--late-every`. A new test checks the stop-time help. No run behavior changed.
+
 ### 2026-12-22: weekly tests on Linux, macOS and Windows
 
 Adds `.github/workflows/tests.yml`, which runs `pytest` on ubuntu-latest, macos-latest and windows-latest with Python 3.10 and 3.13, on every push to `main` and every pull request, on manual runs, and once a week on Mondays. On Dec 22, 2026, all 66 tests passed on each system and Python version, with 0 failed and 0 skipped. The README states these results. No code change.
